@@ -12,37 +12,43 @@
   <header>
     <h1>太原工程机械产业链 — 交互 Demo</h1>
     <div class="controls">
-      <div>
+      <div class="control-item">
         <label>Nodes CSV URL:</label>
-        <input id="nodesUrl" type="text" placeholder="例如 raw.githubusercontent.com/.../nodes.csv" />
+        <input id="nodesUrl" type="text" placeholder="https://yunpan.huazhenglabs.com/tupu/chanyelian/data/nodes.csv" />
       </div>
-      <div>
+      <div class="control-item">
         <label>Edges CSV URL:</label>
-        <input id="edgesUrl" type="text" placeholder="例如 raw.githubusercontent.com/.../edges.csv" />
+        <input id="edgesUrl" type="text" placeholder="https://yunpan.huazhenglabs.com/tupu/chanyelian/data/edges.csv" />
       </div>
-      <button id="loadUrls">Load from URLs</button>
-      <button id="resetBtn">Reset View</button>
-      <input id="searchBox" placeholder="搜索企业（名称或ID）" />
-      <select id="typeFilter">
-        <option value="all">全部类型</option>
-        <option value="龙头企业">龙头企业</option>
-        <option value="核心企业">核心企业</option>
-        <option value="原材料供应">原材料供应</option>
-        <option value="国内供应">国内供应</option>
-        <option value="海外研发">海外研发</option>
-      </select>
+      <div class="control-item">
+        <button id="loadUrls">Load from URLs</button>
+        <button id="resetBtn">Reset View</button>
+      </div>
+      <div class="control-item">
+        <input id="searchBox" placeholder="搜索企业（名称或ID）" />
+      </div>
+      <div class="control-item">
+        <select id="typeFilter">
+          <option value="all">全部类型</option>
+          <option value="龙头企业">龙头企业</option>
+          <option value="核心企业">核心企业</option>
+          <option value="原材料供应">原材料供应</option>
+          <option value="国内供应">国内供应</option>
+          <option value="海外研发">海外研发</option>
+        </select>
+      </div>
     </div>
   </header>
 
   <main>
     <div id="viz">
-      <svg id="svgCanvas"></svg>
+      <svg id="svgCanvas" width="100%" height="100%"></svg>
     </div>
     <aside id="sidePanel">
       <h2>节点详情</h2>
       <div id="details">点击节点查看详情</div>
       <h3>说明</h3>
-      <p>默认数据来自 ./data/nodes.csv 与 ./data/edges.csv。你可以输入公开 CSV 的 raw URL 并加载（需支持 CORS）。</p>
+      <p>默认从 <a href="https://yunpan.huazhenglabs.com/tupu/chanyelian/data/" target="_blank" rel="noopener">yunpan.huazhenglabs.com/tupu/chanyelian/data/</a> 加载 CSV；若使用自定义 URL，目标服务器必须允许跨域（CORS）。</p>
     </aside>
   </main>
 
